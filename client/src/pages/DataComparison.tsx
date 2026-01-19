@@ -17,12 +17,19 @@ const COLORS = ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#ec4899'
 export default function DataComparison() {
   const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState<"all" | "my" | "shared">("my");
+  const [growthPeriod, setGrowthPeriod] = useState<'week' | 'month' | 'year'>('week');
   const { user, isLoading: authLoading } = useAuth();
   
-  // 获取"我的"数据分析
+  // 获取“我的”数据分析
   const { data: myData, isLoading, error } = trpc.analytics.myData.useQuery(undefined, {
     enabled: activeTab === "my" && !!user,
   });
+  
+  // 获取人脉增长趋势数据
+  const { data: growthData, isLoading: growthLoading } = trpc.contacts.growthTrend.useQuery(
+    { period: growthPeriod, count: growthPeriod === 'week' ? 12 : growthPeriod === 'month' ? 12 : 5 },
+    { enabled: !!user }
+  );
   
   // 如果正在加载认证状态
   if (authLoading) {
@@ -221,27 +228,77 @@ export default function DataComparison() {
               {/* 人脉增长趋势 */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base sm:text-lg">人脉增长趋势</CardTitle>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-base sm:text-lg">人脉增长趋势</CardTitle>
+                    <div className="flex gap-2">
+                      <Button 
+                        variant={growthPeriod === 'week' ? 'default' : 'outline'} 
+                        size="sm"
+                        onClick={() => setGrowthPeriod('week')}
+                      >
+                        按周
+                      </Button>
+                      <Button 
+                        variant={growthPeriod === 'month' ? 'default' : 'outline'} 
+                        size="sm"
+                        onClick={() => setGrowthPeriod('month')}
+                      >
+                        按月
+                      </Button>
+                      <Button 
+                        variant={growthPeriod === 'year' ? 'default' : 'outline'} 
+                        size="sm"
+                        onClick={() => setGrowthPeriod('year')}
+                      >
+                        按年
+                      </Button>
+                    </div>
+                  </div>
                 </CardHeader>
                 <CardContent>
-                  <ResponsiveContainer width="100%" height={250}>
-                    <BarChart data={myData.growthTrend}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                      <XAxis 
-                        dataKey="month" 
-                        tick={{ fontSize: 12, fill: '#6b7280' }}
-                        stroke="#9ca3af"
-                      />
-                      <YAxis 
-                        tick={{ fontSize: 12, fill: '#6b7280' }}
-                        stroke="#9ca3af"
-                      />
-                      <Tooltip 
-                        contentStyle={{ fontSize: 12, backgroundColor: '#fff', border: '1px solid #e5e7eb' }}
-                      />
-                      <Bar dataKey="newCount" fill="#8b5cf6" name="新增人脉" />
-                    </BarChart>
-                  </ResponsiveContainer>
+                  {growthLoading ? (
+                    <div className="h-[250px] flex items-center justify-center text-muted-foreground">
+                      加载中...
+                    </div>
+                  ) : growthData && growthData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height={250}>
+                      <BarChart data={growthData}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                        <XAxis 
+                          dataKey="label" 
+                          tick={{ fontSize: 12, fill: '#374151' }}
+                          stroke="#6b7280"
+                          angle={-45}
+                          textAnchor="end"
+                          height={60}
+                        />
+                        <YAxis 
+                          tick={{ fontSize: 12, fill: '#374151' }}
+                          stroke="#6b7280"
+                          allowDecimals={false}
+                        />
+                        <Tooltip 
+                          contentStyle={{ 
+                            fontSize: 12, 
+                            backgroundColor: '#fff', 
+                            border: '1px solid #e5e7eb',
+                            borderRadius: '6px'
+                          }}
+                          labelStyle={{ color: '#374151', fontWeight: 600 }}
+                        />
+                        <Bar 
+                          dataKey="count" 
+                          fill="#8b5cf6" 
+                          name="新增人脉"
+                          radius={[4, 4, 0, 0]}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="h-[250px] flex items-center justify-center text-muted-foreground">
+                      暂无数据
+                    </div>
+                  )}
                 </CardContent>
               </Card>
               

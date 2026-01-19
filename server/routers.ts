@@ -3416,6 +3416,16 @@ export const appRouter = router({
       return await dbContacts.getTotalTagCount(ctx.user.id);
     }),
 
+  // 获取人脉增长趋势数据
+  growthTrend: protectedProcedure
+    .input(z.object({
+      period: z.enum(['week', 'month', 'year']).default('week'),
+      count: z.number().min(1).max(52).default(12), // 最多52周
+    }))
+    .query(async ({ ctx, input }) => {
+      return await dbContacts.getContactGrowthTrend(ctx.user.id, input.period, input.count);
+    }),
+
   // 标签管理
   tags: router({
     // 获取所有标签

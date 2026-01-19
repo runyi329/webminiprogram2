@@ -2030,3 +2030,97 @@ export async function getFieldValuesForContacts(contactIds: number[]): Promise<M
   
   return valuesMap;
 }
+
+/**
+ * 获取人脉增长趋势数据
+ * @param parentUserId 家长用户ID
+ * @param period 时间周期：week（周）、month（月）、year（年）
+ * @param count 返回多少个周期的数据
+ * @returns 增长趋势数据数组
+ */
+export async function getContactGrowthTrend(
+  parentUserId: number,
+  period: 'week' | 'month' | 'year' = 'week',
+  count: number = 12
+): Promise<Array<{ period: string; count: number; label: string }>> {
+  const db = await getDb();
+  if (!db) return [];
+
+  const now = new Date();
+  const results: Array<{ period: string; count: number; label: string }> = [];
+
+  // 根据不同周期计算数据
+  for (let i = count - 1; i >= 0; i--) {
+    let startDate: Date;
+    let endDate: Date;
+    let label: string;
+
+    if (period === 'week') {
+      // 计算第i周前的周一和周日
+      const weeksAgo = i;
+      const targetDate = new Date(now);
+      targetDate.setDate(targetDate.getDate() - weeksAgo * 7);
+      
+      // 找到这周的周一
+      const dayOfWeek = targetDate.getDay();
+      const daysToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+      startDate = new Date(targetDate);
+      startDate.setDate(startDate.getDate() - daysToMonday);
+      startDate.setHours(0, 0, 0, 0);
+      
+      // 周日
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + 6);
+      endDate.setHours(23, 59, 59, 999);
+      
+      // 格式化标签：1月第1周
+      const month = startDate.getMonth() + 1;
+      const weekOfMonth = Math.ceil(startDate.getDate() / 7);
+      label = `${month}月第${weekOfMonth}周`;
+      
+    } else if (period === 'month') {
+      // 计算第i个月前的月份
+      const targetDate = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      startDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 1);
+      startDate.setHours(0, 0, 0, 0);
+      
+      endDate = new Date(targetDate.getFullYear(), targetDate.getMonth() + 1, 0);
+      endDate.setHours(23, 59, 59, 999);
+      
+      label = `${startDate.getFullYear()}年${startDate.getMonth() + 1}月`;
+      
+    } else { // year
+      // 计算第i年前的年份
+      const year = now.getFullYear() - i;
+      startDate = new Date(year, 0, 1);
+      startDate.setHours(0, 0, 0, 0);
+      
+      endDate = new Date(year, 11, 31);
+      endDate.setHours(23, 59, 59, 999);
+      
+      label = `${year}年`;
+    }
+
+    // 查询这个时间段内新增的联系人数量
+    const result = await db
+      .select({ count: sql<number>`count(*)` })
+      .from(contacts)
+      .where(
+        and(
+          eq(contacts.parentUserId, parentUserId),
+          sql`${contacts.createdAt} >= ${startDate.getTime()}`,
+          sql`${contacts.createdAt} <= ${endDate.getTime()}`
+        )
+      );
+
+    const contactCount = result[0]?.count || 0;
+
+    results.push({
+      period: startDate.toISOString().split('T')[0], // YYYY-MM-DD格式
+      count: contactCount,
+      label: label,
+    });
+  }
+
+  return results;
+}
