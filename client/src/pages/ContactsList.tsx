@@ -172,6 +172,9 @@ export default function ContactsList() {
   // 多选模式状态
   const [isMultiSelectMode, setIsMultiSelectMode] = useState(false);
   
+  // 标签区域展开/收起状态
+  const [isTagAreaExpanded, setIsTagAreaExpanded] = useState(false);
+  
   // 共享人脉筛选状态：'all' = 全部、'mine' = 我的、'shared' = 共享
   const [shareFilter, setShareFilter] = useState<'all' | 'mine' | 'shared'>('all');
   
@@ -740,6 +743,22 @@ export default function ContactsList() {
         {allTags && allTags.length > 0 && (
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
+              {/* 标签区域展开/收起按钮 */}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsTagAreaExpanded(!isTagAreaExpanded)}
+                className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+              >
+                <Tag className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                {isTagAreaExpanded ? '收起标签' : '按标签筛选'}
+              </Button>
+            </div>
+            
+            {/* 标签内容区域 - 只在展开时显示 */}
+            {isTagAreaExpanded && (
+            <div>
+            <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-1.5 sm:gap-3">
                 <div className="flex items-center gap-1 sm:gap-2">
                   <Tag className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
@@ -752,6 +771,10 @@ export default function ContactsList() {
                     checked={isMultiSelectMode}
                     onCheckedChange={(checked) => {
                       setIsMultiSelectMode(checked as boolean);
+                      // 切换模式时，自动展开标签区域
+                      if (checked) {
+                        setIsTagAreaExpanded(true);
+                      }
                       // 切换模式时，清空当前选中的标签
                       if (selectedTagIds.length > 0) {
                         const newUrl = filterType 
@@ -794,14 +817,17 @@ export default function ContactsList() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setShowTagManagement(true)}
+                onClick={() => {
+                  setShowTagManagement(true);
+                  setIsTagAreaExpanded(true);
+                }}
                 className="h-6 px-2 text-xs sm:h-7 sm:px-3 sm:text-xs"
               >
                 <Settings className="h-3 w-3 mr-1" />
                 标签管理
               </Button>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 mt-2">
               {allTags.map((tag) => {
                 const isSelected = selectedTagIds.includes(tag.id);
                 
@@ -863,6 +889,8 @@ export default function ContactsList() {
                 );
               })}
             </div>
+            </div>
+            )}
           </div>
         )}
         
