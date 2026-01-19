@@ -42,7 +42,7 @@
 - [x] 配置环境变量（DATABASE_URL、JWT_SECRET等）
 - [x] 测试开发服务器运行
 - [x] 修复所有运行时错误
-- [ ] 创建首个checkpoint
+- [x] 创建首个checkpoint
 - [ ] 配置runyi.org域名绑定
 - [ ] 测试发布功能
 
@@ -52,3 +52,25 @@
 - [ ] 验证人脉数据完整
 - [ ] 验证字库数据完整
 - [ ] 验证游戏记录保留
+
+## 紧急修复
+- [x] 修复login_attempts表缺失导致的登录错误
+- [x] 检查数据库中是否存在jiang和hyy329用户
+- [x] 确认数据库schema：使用openId字段而非username
+- [x] 修改代码以适配现有数据库结构
+- [x] 添加缺失的数据库字段（username, passwordHash等）
+- [x] 导入78个用户数据
+- [x] 创建login_attempts表
+- [x] 修正hyy329和jiang的角色（admin和user）
+- [x] 修改数据库schema支持原系统角色（super_admin, parent, baby）
+- [x] 更新hyy329为super_admin，jiang为parent
+- [x] 测试jiang账户登录
+- [x] 测试hyy329账户登录
+
+## 数据完整性问题
+- [x] 导入62个表结构（从 SQL文件）
+- [x] 创建users和login_attempts表
+- [x] 导入77个用户数据
+- [x] 更新DATABASE_URL连接到正确的数据库
+- [ ] 修正jiang用户的姓名（应该是“胡永煤”而不是“jiang”）
+- [ ] 验证好友记功能数据完整性

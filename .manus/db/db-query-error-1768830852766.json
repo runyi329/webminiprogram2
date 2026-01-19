@@ -1,0 +1,8 @@
+{
+  "query": "ALTER TABLE users \nADD COLUMN username VARCHAR(50) DEFAULT NULL AFTER openId,\nADD COLUMN passwordHash VARCHAR(255) DEFAULT NULL AFTER password,\nADD COLUMN userType VARCHAR(20) DEFAULT NULL AFTER role,\nADD COLUMN avatar TEXT DEFAULT NULL AFTER userType,\nADD COLUMN points INT DEFAULT 0 AFTER avatar,\nADD COLUMN familyId INT DEFAULT NULL AFTER points,\nADD COLUMN sharingEnabled TINYINT DEFAULT 0 AFTER familyId,\nADD COLUMN isLocked TINYINT DEFAULT 0 AFTER sharingEnabled,\nADD COLUMN failedLoginAttempts INT DEFAULT 0 AFTER isLocked,\nADD COLUMN lastFailedLogin TIMESTAMP NULL AFTER failedLoginAttempts;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute ALTER TABLE users \nADD COLUMN username VARCHAR(50) DEFAULT NULL AFTER openId,\nADD COLUMN passwordHash VARCHAR(255) DEFAULT NULL AFTER password,\nADD COLUMN userType VARCHAR(20) DEFAULT NULL AFTER role,\nADD COLUMN avatar TEXT DEFAULT NULL AFTER userType,\nADD COLUMN points INT DEFAULT 0 AFTER avatar,\nADD COLUMN familyId INT DEFAULT NULL AFTER points,\nADD COLUMN sharingEnabled TINYINT DEFAULT 0 AFTER familyId,\nADD COLUMN isLocked TINYINT DEFAULT 0 AFTER sharingEnabled,\nADD COLUMN failedLoginAttempts INT DEFAULT 0 AFTER isLocked,\nADD COLUMN lastFailedLogin TIMESTAMP NULL AFTER failedLoginAttempts;",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'usertype' in 'users'"
+  ]
+}

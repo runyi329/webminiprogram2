@@ -1,0 +1,8 @@
+{
+  "query": "SELECT COUNT(*) as count FROM contacts WHERE userId = (SELECT id FROM users WHERE username = 'jiang');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute SELECT COUNT(*) as count FROM contacts WHERE userId = (SELECT id FROM users WHERE username = 'jiang');",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1146 (42S02) at line 1: Table 'dwfvfuieyvkmvgc44bjad7.contacts' doesn't exist"
+  ]
+}

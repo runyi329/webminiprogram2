@@ -1,0 +1,9 @@
+{
+  "query": "SELECT id, openId, name, email, role, password FROM users WHERE openId = 'local_hyy329_176778926209' OR openId = 'local_jiang_1768117274284';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute SELECT id, openId, name, email, role, password FROM users WHERE openId = 'local_hyy329_176778926209' OR openId = 'local_jiang_1768117274284';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 55
+}

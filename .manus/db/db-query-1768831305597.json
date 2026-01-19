@@ -1,0 +1,22 @@
+{
+  "query": "SELECT id, username, name, role FROM users WHERE username IN ('hyy329', 'jiang');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute SELECT id, username, name, role FROM users WHERE username IN ('hyy329', 'jiang');",
+  "rows": [
+    {
+      "id": "1",
+      "username": "hyy329",
+      "name": "hyy329",
+      "role": "admin"
+    },
+    {
+      "id": "9",
+      "username": "jiang",
+      "name": "jiang",
+      "role": "user"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tusername\tname\trole\n1\thyy329\thyy329\tadmin\n9\tjiang\tjiang\tuser\n",
+  "stderr": "",
+  "execution_time_ms": 57
+}

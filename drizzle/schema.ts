@@ -18,8 +18,12 @@ export const users = mysqlTable("users", {
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
-  // 三级权限体系
-  role: mysqlEnum("role", ["super_admin", "parent", "baby"]).default("parent").notNull(),
+  // 五级权限体系（兼容Manus webdev标准）
+  role: mysqlEnum("role", ["user", "admin", "super_admin", "parent", "baby"]).default("parent").notNull(),
+  // 用户类型（用于业务逻辑区分）
+  userType: varchar("userType", { length: 20 }),
+  // 密码字段（用于非OAuth登录）
+  password: varchar("password", { length: 255 }),
   // 关联家庭（家长和宝宝都属于某个家庭）
   familyId: int("familyId"),
   avatar: text("avatar"),

@@ -39,6 +39,7 @@ import {
   featureDefinitions, InsertFeatureDefinition, FeatureDefinition,
   userFeatureOrder, InsertUserFeatureOrder, UserFeatureOrder,
   reminders, InsertReminder, Reminder,
+  loginAttempts, InsertLoginAttempt,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -541,7 +542,6 @@ export async function initializeDefaultData() {
 
 
 // ==================== 用户名密码登录相关 ====================
-import { loginAttempts, InsertLoginAttempt } from "../drizzle/schema";
 
 export async function getUserByUsername(username: string) {
   const db = await getDb();

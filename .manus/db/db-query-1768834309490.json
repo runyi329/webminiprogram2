@@ -1,0 +1,16 @@
+{
+  "query": "SELECT username, name, role, userType FROM users WHERE username = 'jiang';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute SELECT username, name, role, userType FROM users WHERE username = 'jiang';",
+  "rows": [
+    {
+      "username": "jiang",
+      "name": "jiang",
+      "role": "parent",
+      "userType": "parent"
+    }
+  ],
+  "messages": [],
+  "stdout": "username\tname\trole\tuserType\njiang\tjiang\tparent\tparent\n",
+  "stderr": "",
+  "execution_time_ms": 60
+}
