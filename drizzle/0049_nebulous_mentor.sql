@@ -1,0 +1,1 @@
+ALTER TABLE `contact_tags` ADD `is_private` boolean DEFAULT false NOT NULL;

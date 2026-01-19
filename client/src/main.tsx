@@ -8,7 +8,16 @@ import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000, // 5分钟内数据视为新鲜，不会重新请求
+      cacheTime: 10 * 60 * 1000, // 10分钟后清除缓存
+      refetchOnWindowFocus: false, // 窗口聚焦时不自动刷新
+      retry: 1, // 失败后重试1次
+    },
+  },
+});
 
 const redirectToLoginIfUnauthorized = (error: unknown) => {
   if (!(error instanceof TRPCClientError)) return;

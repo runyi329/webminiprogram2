@@ -1,0 +1,1 @@
+ALTER TABLE `contacts` ADD `referrer_id` int;

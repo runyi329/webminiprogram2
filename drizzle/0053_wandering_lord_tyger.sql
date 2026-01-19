@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `sharingEnabled` boolean DEFAULT false NOT NULL;

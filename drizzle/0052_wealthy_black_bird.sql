@@ -1,0 +1,1 @@
+ALTER TABLE `contact_tags` ADD `sort_order` int DEFAULT 0 NOT NULL;
