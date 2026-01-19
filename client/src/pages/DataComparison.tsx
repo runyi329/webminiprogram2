@@ -126,104 +126,87 @@ export default function DataComparison() {
         <TabsContent value="my" className="space-y-4 sm:space-y-6">
           {myData && (
             <>
-              {/* 关键指标卡片 */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Users className="h-3 w-3 sm:h-4 sm:w-4" />
-                      人脉总数
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.totalContacts}</div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4" />
-                      本月新增
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.monthlyNew}</div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Phone className="h-3 w-3 sm:h-4 sm:w-4" />
-                      累计联络
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.totalInteractions}<span className="text-xs sm:text-sm font-normal text-muted-foreground ml-1">次</span></div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Phone className="h-3 w-3 sm:h-4 sm:w-4" />
-                      联络频率
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.avgFrequency}<span className="text-xs sm:text-sm font-normal text-muted-foreground ml-1">天</span></div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Users className="h-3 w-3 sm:h-4 sm:w-4" />
-                      活跃人脉
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.activeContacts}<span className="text-xs sm:text-sm font-normal text-muted-foreground ml-1">人</span></div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Award className="h-3 w-3 sm:h-4 sm:w-4" />
-                      需要关注
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.needAttention}<span className="text-xs sm:text-sm font-normal text-muted-foreground ml-1">人</span></div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Tag className="h-3 w-3 sm:h-4 sm:w-4" />
-                      累计标签
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.totalTags}<span className="text-xs sm:text-sm font-normal text-muted-foreground ml-1">个</span></div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader className="pb-2 sm:pb-3">
-                    <CardTitle className="text-xs sm:text-sm font-medium text-muted-foreground flex items-center gap-1 sm:gap-2">
-                      <Building className="h-3 w-3 sm:h-4 sm:w-4" />
-                      公司数量
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-xl sm:text-2xl font-bold">{myData.keyMetrics.totalCompanies}<span className="text-xs sm:text-sm font-normal text-muted-foreground ml-1">家</span></div>
-                  </CardContent>
-                </Card>
-              </div>
+              {/* 数据概览 - 紧凑表格布局 */}
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-sm sm:text-base">数据概览</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <div className="divide-y">
+                    {/* 第一行 */}
+                    <div className="grid grid-cols-2 divide-x">
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Users className="h-3 w-3" />
+                          人脉总数
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.totalContacts}</div>
+                      </div>
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <TrendingUp className="h-3 w-3" />
+                          本月新增
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.monthlyNew}</div>
+                      </div>
+                    </div>
+                    
+                    {/* 第二行 */}
+                    <div className="grid grid-cols-2 divide-x">
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Phone className="h-3 w-3" />
+                          累计联络
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.totalInteractions}<span className="text-xs font-normal text-muted-foreground ml-1">次</span></div>
+                      </div>
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Phone className="h-3 w-3" />
+                          联络频率
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.avgFrequency}<span className="text-xs font-normal text-muted-foreground ml-1">天</span></div>
+                      </div>
+                    </div>
+                    
+                    {/* 第三行 */}
+                    <div className="grid grid-cols-2 divide-x">
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Users className="h-3 w-3" />
+                          活跃人脉
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.activeContacts}<span className="text-xs font-normal text-muted-foreground ml-1">人</span></div>
+                      </div>
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Award className="h-3 w-3" />
+                          需要关注
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.needAttention}<span className="text-xs font-normal text-muted-foreground ml-1">人</span></div>
+                      </div>
+                    </div>
+                    
+                    {/* 第四行 */}
+                    <div className="grid grid-cols-2 divide-x">
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Tag className="h-3 w-3" />
+                          累计标签
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.totalTags}<span className="text-xs font-normal text-muted-foreground ml-1">个</span></div>
+                      </div>
+                      <div className="px-3 sm:px-4 py-2.5 sm:py-3">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                          <Building className="h-3 w-3" />
+                          公司数量
+                        </div>
+                        <div className="text-lg sm:text-xl font-bold">{myData.keyMetrics.totalCompanies}<span className="text-xs font-normal text-muted-foreground ml-1">家</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
               
               {/* 人脉增长趋势 */}
               <Card>
