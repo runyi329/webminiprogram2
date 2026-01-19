@@ -755,15 +755,9 @@ export default function ContactsList() {
               </Button>
             </div>
             
-            {/* 标签内容区域 - 只在展开时显示 */}
-            {isTagAreaExpanded && (
-            <div>
+            {/* 筛选按钮区域 - 始终显示 */}
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-1.5 sm:gap-3">
-                <div className="flex items-center gap-1 sm:gap-2">
-                  <Tag className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
-                  <span className="text-xs sm:text-sm text-muted-foreground">按标签筛选：</span>
-                </div>
                 {/* 多选模式复选框 */}
                 <label className="flex items-center gap-1 sm:gap-2 cursor-pointer">
                   <span className="text-xs sm:text-sm">多选</span>
@@ -827,6 +821,10 @@ export default function ContactsList() {
                 标签管理
               </Button>
             </div>
+            
+            {/* 标签列表区域 - 只在展开时显示 */}
+            {isTagAreaExpanded && (
+            <div>
             <div className="flex flex-wrap gap-2 mt-2">
               {allTags.map((tag) => {
                 const isSelected = selectedTagIds.includes(tag.id);
