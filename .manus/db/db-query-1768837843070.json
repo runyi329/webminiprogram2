@@ -1,0 +1,9 @@
+{
+  "query": "\nUPDATE users \nSET openId = CONCAT('legacy_', id, '_', SUBSTRING(MD5(CONCAT(username, id)), 1, 16))\nWHERE openId IS NULL;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute \nUPDATE users \nSET openId = CONCAT('legacy_', id, '_', SUBSTRING(MD5(CONCAT(username, id)), 1, 16))\nWHERE openId IS NULL;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 121
+}

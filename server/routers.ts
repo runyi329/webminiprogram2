@@ -3096,7 +3096,9 @@ export const appRouter = router({
       searchQuery: z.string().optional(),
     }))
     .query(async ({ ctx, input }) => {
+      console.log('[contacts.list] User ID:', ctx.user.id, 'User:', ctx.user.username);
       const contacts = await dbContacts.getContactsByParent(ctx.user.id, input.searchQuery);
+      console.log('[contacts.list] Found contacts:', contacts.length);
       
       if (contacts.length === 0) {
         return [];
@@ -3396,7 +3398,10 @@ export const appRouter = router({
   // 获取统计数据
   stats: protectedProcedure
     .query(async ({ ctx }) => {
-      return await dbContacts.getContactStats(ctx.user.id);
+      console.log('[contacts.stats] User ID:', ctx.user.id, 'User:', ctx.user.username);
+      const stats = await dbContacts.getContactStats(ctx.user.id);
+      console.log('[contacts.stats] Stats:', JSON.stringify(stats));
+      return stats;
     }),
 
   // 获取累计联络次数
