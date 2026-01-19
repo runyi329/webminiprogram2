@@ -470,6 +470,7 @@ export const contacts = mysqlTable("contacts", {
   tags: json("tags").$type<string[]>(), // 标签列表（如：资金往来、亲戚、同事等）
   referrerId: int("referrer_id"), // 介绍人 ID（外键关联 contacts.id）
   isBlacklisted: boolean("is_blacklisted").default(false).notNull(), // 是否拉黑
+  interactionCount: int("interaction_count").default(0).notNull(), // 互动次数
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 });

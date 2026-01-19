@@ -1,0 +1,1 @@
+ALTER TABLE `contacts` ADD `interaction_count` int DEFAULT 0 NOT NULL;

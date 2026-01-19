@@ -1,0 +1,10 @@
+{
+  "query": "\nSELECT id, username, name FROM users WHERE username = 'jiang';\n\nSELECT COUNT(*) as contact_count, user_id FROM contacts WHERE user_id = 870413;\n\nSELECT * FROM contacts WHERE user_id = 870413 LIMIT 3;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute \nSELECT id, username, name FROM users WHERE username = 'jiang';\n\nSELECT COUNT(*) as contact_count, user_id FROM contacts WHERE user_id = 870413;\n\nSELECT * FROM contacts WHERE user_id = 870413 LIMIT 3;\n",
+  "returncode": 1,
+  "logs": [
+    "id\tusername\tname",
+    "870413\tjiang\tjiang",
+    "ERROR 8123 (HY000) at line 4: In aggregated query without GROUP BY, expression #2 of SELECT list contains nonaggregated column 'user_id'; this is incompatible with sql_mode=only_full_group_by"
+  ]
+}

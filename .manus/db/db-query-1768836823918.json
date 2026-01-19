@@ -1,0 +1,9 @@
+{
+  "query": "\nSELECT `id`, `ipAddress`, `username`, `success`, `attemptedAt` \nFROM `login_attempts` \nWHERE `ipAddress` = '::ffff:10.16.105.1' \n  AND `success` = false \n  AND `attemptedAt` >= '2026-01-19 14:58:05.793'\nLIMIT 5;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute \nSELECT `id`, `ipAddress`, `username`, `success`, `attemptedAt` \nFROM `login_attempts` \nWHERE `ipAddress` = '::ffff:10.16.105.1' \n  AND `success` = false \n  AND `attemptedAt` >= '2026-01-19 14:58:05.793'\nLIMIT 5;\n",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 51
+}
