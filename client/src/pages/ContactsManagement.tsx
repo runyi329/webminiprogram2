@@ -920,7 +920,7 @@ export default function ContactsManagement() {
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2">
           好友记{user && <span className="text-muted-foreground font-normal">×{user.name || user.username}</span>}
         </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-6">管理您的社交网络，维护重要关系</p>
+        <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-6">你的人脉管家</p>
         
 
         
