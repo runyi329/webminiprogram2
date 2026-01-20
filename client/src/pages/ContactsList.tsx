@@ -240,8 +240,21 @@ export default function ContactsList() {
     return saved ? JSON.parse(saved) : [];
   });
   
-  // 排序状态
-  const [sortBy, setSortBy] = useState<'tagCount_desc' | 'tagCount_asc' | 'interactionCount_desc' | 'interactionCount_asc' | undefined>(undefined);
+  // 排序状态（从 localStorage 读取）
+  const SORT_BY_KEY = 'contacts_list_sort_by';
+  const [sortBy, setSortBy] = useState<'tagCount_desc' | 'tagCount_asc' | 'interactionCount_desc' | 'interactionCount_asc' | undefined>(() => {
+    const saved = localStorage.getItem(SORT_BY_KEY);
+    return saved ? (saved as any) : undefined;
+  });
+  
+  // 当 sortBy 变化时保存到 localStorage
+  React.useEffect(() => {
+    if (sortBy) {
+      localStorage.setItem(SORT_BY_KEY, sortBy);
+    } else {
+      localStorage.removeItem(SORT_BY_KEY);
+    }
+  }, [sortBy]);
   
   // 获取人脉列表（支持搜索和排序）
   const { data: allContacts, isLoading } = trpc.contacts.list.useQuery({
