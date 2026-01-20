@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Search, Plus, Tag, MapPin, Share2, BarChart3 } from "lucide-react";
+import { Search, Plus, Tag, MapPin, Share2, BarChart3, User, LogOut, UserPlus } from "lucide-react";
 import { ReferrerPodium } from "@/components/ReferrerPodium";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -647,7 +647,16 @@ function SortableFeatureCard({ feature, stats }: { feature: Feature; stats: Stat
 const SEARCH_HISTORY_KEY = "contactsSearchHistory";
 const MAX_HISTORY_ITEMS = 5;
 
-export default function ContactsManagement() {
+interface ContactsManagementProps {
+  authState?: {
+    user: any;
+    loading: boolean;
+    isAuthenticated: boolean;
+    logout: () => void;
+  };
+}
+
+export default function ContactsManagement({ authState }: ContactsManagementProps = {}) {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [showDropdown, setShowDropdown] = useState(false);
@@ -682,8 +691,9 @@ export default function ContactsManagement() {
   // 获取累计标签数量
   const { data: totalTagCount } = trpc.contacts.totalTagCount.useQuery();
   
-  // 获取当前用户信息
-  const { user } = useAuth();
+  // 获取当前用户信息（优先使用传入的authState）
+  const localAuth = useAuth();
+  const { user, loading: authLoading, isAuthenticated, logout } = authState || localAuth;
   
   // 共享功能对所有用户开放，不再需要权限检查
   const hasSharingPermission = true;
@@ -917,10 +927,52 @@ export default function ContactsManagement() {
     <div className="container py-4 sm:py-8 px-2 sm:px-4">
       {/* 页面标题 - 手机端更紧凑 */}
       <div className="mb-4 sm:mb-8">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2">
-          好友记{user && <span className="text-muted-foreground font-normal">×{user.name || user.username}</span>}
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-6">你的人脉管家</p>
+        <div className="flex items-start justify-between gap-4 mb-3 sm:mb-6">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2">
+              好友记{user && <span className="text-muted-foreground font-normal">×{user.name || user.username}</span>}
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground">你的人脉管家</p>
+          </div>
+          
+          {/* 右侧：登录/注册/个人中心/登出按钮（只在/social路径下显示） */}
+          {authState && (
+            <div className="flex items-center gap-2 flex-shrink-0">
+              {authLoading ? (
+                <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
+              ) : isAuthenticated ? (
+                <div className="flex items-center gap-2">
+                  <Link href="/social/profile">
+                    <Button variant="ghost" size="sm" className="gap-1">
+                      <User className="w-4 h-4" />
+                      <span className="hidden sm:inline">个人中心</span>
+                    </Button>
+                  </Link>
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={() => logout()}
+                    className="text-muted-foreground"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Link href="/social/login?redirect=/social">
+                    <Button variant="ghost" size="sm">登录</Button>
+                  </Link>
+                  <Link href="/social/login?redirect=/social">
+                    <Button className="btn-gradient" size="sm">
+                      <UserPlus className="w-4 h-4 mr-1" />
+                      注册
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
         
 
         

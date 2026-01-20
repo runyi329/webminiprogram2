@@ -27,6 +27,13 @@ const redirectToLoginIfUnauthorized = (error: unknown) => {
 
   if (!isUnauthorized) return;
 
+  // 如果当前在/social路径下，不自动跳转到OAuth页面
+  // 让SocialHome组件显示自定义的登录/注册按钮
+  if (window.location.pathname.startsWith('/social')) {
+    console.log('[Auth] 在/social路径下检测到未登录，不自动跳转到OAuth');
+    return;
+  }
+
   window.location.href = getLoginUrl();
 };
 

@@ -143,3 +143,14 @@
   - [x] 在SocialHome顶部添加登录/注册按钮（未登录时显示）
   - [x] 修改登录成功后的跳转逻辑，从/social/login登录后跳转回/social
   - [x] 测试未登录和已登录状态的显示效果
+
+- [x] 修复社交板块自动跳转OAuth登录页面问题（用户反馈）
+  - [x] 分析main.tsx中的全局错误处理逻辑
+  - [x] 修改redirectToLoginIfUnauthorized函数，禁用/social路径的自动OAuth跳转
+  - [x] 测试直接访问/social时不再跳转到OAuth页面
+
+- [x] 优化社交板块UI，删除重复标题行（用户反馈）
+  - [x] 删除SocialHome组件的独立header（避免两个"好友记"标题）
+  - [x] 将登录/注册/个人中心/登出按钮整合到ContactsManagement组件的标题行右侧
+  - [x] 确保按钮与原有标题在同一行显示
+  - [x] 测试移动端显示效果
