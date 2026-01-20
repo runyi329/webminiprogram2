@@ -113,6 +113,7 @@ const ExerciseTypeManagement = lazy(() => import("./pages/ExerciseTypeManagement
 const ParentPasswordSetup = lazy(() => import("./pages/ParentPasswordSetup"));
 const ExerciseCounter = lazy(() => import("./pages/ExerciseCounter"));
 const Social = lazy(() => import("./pages/Social"));
+const SocialHome = lazy(() => import("./pages/SocialHome"));
 const VocabularyStats = lazy(() => import("./pages/VocabularyStats"));
 const BannerConfig = lazy(() => import("./pages/admin/BannerConfig"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -191,7 +192,9 @@ function Router() {
         <Route path="/parent/contacts/sharing" component={SharingSettings} />
         <Route path="/parent/contacts/:id" component={ContactDetail} />
         <Route path="/parent/contacts/:contactId/referral-chain" component={ReferralChainVisualization} />
-        <Route path="/social" component={Social} />
+        <Route path="/social" component={SocialHome} />
+        <Route path="/social/login" component={Login} />
+        <Route path="/social/profile" component={Profile} />
         {/* 错题本 */}
         <Route path="/wrong-questions" component={WrongQuestions} />
         {/* 锻炼计数系统 */}
