@@ -843,24 +843,7 @@ export default function ContactDetail() {
 
   return (
     <div className="container py-8">
-      {/* 返回和编辑按钮 */}
-      <div className="flex items-center justify-between mb-4">
-        <Button
-          variant="ghost"
-          onClick={() => setLocation("/parent/contacts")}
-        >
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          返回
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => setLocation(`/parent/contacts/${contact.id}/referral-chain`)}
-        >
-          <Network className="h-4 w-4 mr-2" />
-          查看推荐链路
-        </Button>
 
-      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 左侧：基本信息 */}
@@ -902,6 +885,14 @@ export default function ContactDetail() {
                           : 'text-blue-500'
                       }`} 
                     />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => setLocation("/parent/contacts")}
+                    title="返回"
+                  >
+                    <ArrowLeft className="h-5 w-5" />
                   </Button>
                 </div>
               </div>
