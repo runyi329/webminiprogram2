@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE users SET failedLoginAttempts = 0, lastFailedLogin = NULL WHERE username = 'yunting';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute UPDATE users SET failedLoginAttempts = 0, lastFailedLogin = NULL WHERE username = 'yunting';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1532
+}

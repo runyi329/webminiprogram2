@@ -3101,6 +3101,7 @@ export const appRouter = router({
   list: protectedProcedure
     .input(z.object({
       searchQuery: z.string().optional(),
+      sortBy: z.enum(['tagCount_desc', 'tagCount_asc', 'interactionCount_desc', 'interactionCount_asc']).optional(),
     }))
     .query(async ({ ctx, input }) => {
       console.log('[contacts.list] User ID:', ctx.user.id, 'User:', ctx.user.username);
@@ -3164,6 +3165,28 @@ export const appRouter = router({
           indirectReferrals: referrerStats?.indirectReferrals || 0,
         };
       });
+      
+      // 根据排序参数对结果进行排序
+      if (input.sortBy) {
+        contactsWithDetails.sort((a, b) => {
+          switch (input.sortBy) {
+            case 'tagCount_desc':
+              // 标签数量由高到低（全局标签 + 个人标签）
+              return (b.tags.length + b.personalTags.length) - (a.tags.length + a.personalTags.length);
+            case 'tagCount_asc':
+              // 标签数量由低到高
+              return (a.tags.length + a.personalTags.length) - (b.tags.length + b.personalTags.length);
+            case 'interactionCount_desc':
+              // 联络次数由高到低
+              return (b.totalInteractions || 0) - (a.totalInteractions || 0);
+            case 'interactionCount_asc':
+              // 联络次数由低到高
+              return (a.totalInteractions || 0) - (b.totalInteractions || 0);
+            default:
+              return 0;
+          }
+        });
+      }
       
       return contactsWithDetails;
     }),

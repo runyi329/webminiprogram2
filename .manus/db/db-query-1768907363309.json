@@ -1,0 +1,22 @@
+{
+  "query": "SELECT id, openId, username, passwordHash, name, email, loginMethod, role, isLocked, failedLoginAttempts FROM users WHERE username = 'yunting';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user XTqR3P9v8tSgKnm.a50f4dd2e0aa --database dWfvfUieyVkmVGc44bjad7 --execute SELECT id, openId, username, passwordHash, name, email, loginMethod, role, isLocked, failedLoginAttempts FROM users WHERE username = 'yunting';",
+  "rows": [
+    {
+      "id": "540801",
+      "openId": "legacy_540801_61b77a3545408c55",
+      "username": "yunting",
+      "passwordHash": "$2b$10$b8E.KUH0AxHxC5L2tuQ.MerbP6Te/1UVkW7O2moMntkLGg9sUTyCK",
+      "name": "蒋耘莛",
+      "email": "NULL",
+      "loginMethod": "password",
+      "role": "parent",
+      "isLocked": "0",
+      "failedLoginAttempts": "8"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\topenId\tusername\tpasswordHash\tname\temail\tloginMethod\trole\tisLocked\tfailedLoginAttempts\n540801\tlegacy_540801_61b77a3545408c55\tyunting\t$2b$10$b8E.KUH0AxHxC5L2tuQ.MerbP6Te/1UVkW7O2moMntkLGg9sUTyCK\t蒋耘莛\tNULL\tpassword\tparent\t0\t8\n",
+  "stderr": "",
+  "execution_time_ms": 1629
+}

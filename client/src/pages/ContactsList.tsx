@@ -240,9 +240,13 @@ export default function ContactsList() {
     return saved ? JSON.parse(saved) : [];
   });
   
-  // 获取人脉列表（支持搜索）
+  // 排序状态
+  const [sortBy, setSortBy] = useState<'tagCount_desc' | 'tagCount_asc' | 'interactionCount_desc' | 'interactionCount_asc' | undefined>(undefined);
+  
+  // 获取人脉列表（支持搜索和排序）
   const { data: allContacts, isLoading } = trpc.contacts.list.useQuery({
     searchQuery: searchQuery || undefined,
+    sortBy: sortBy,
   });
   
   // 获取共享给我的人脉列表
@@ -770,11 +774,10 @@ export default function ContactsList() {
           </div>
         </div>
         
-        {/* 标签筛选器 */}
-        {allTags && allTags.length > 0 && (
-          <div className="mb-4">
-            <div className="flex items-center justify-between mb-2">
-              {/* 标签区域展开/收起按钮 */}
+        {/* 排序按钮（始终显示） */}
+        <div className="mb-4">
+          <div className="flex items-center gap-2">
+            {allTags && allTags.length > 0 && (
               <Button
                 variant="ghost"
                 size="sm"
@@ -784,7 +787,43 @@ export default function ContactsList() {
                 <Tag className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                 {isTagAreaExpanded ? '收起标签' : '按标签筛选'}
               </Button>
-            </div>
+            )}
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+                >
+                  <Layers3 className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                  按排序筛选
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuItem onClick={() => setSortBy(undefined)}>
+                  <span className={!sortBy ? 'font-bold' : ''}>默认排序</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setSortBy('tagCount_desc')}>
+                  <span className={sortBy === 'tagCount_desc' ? 'font-bold' : ''}>标签数量：由高到低</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setSortBy('tagCount_asc')}>
+                  <span className={sortBy === 'tagCount_asc' ? 'font-bold' : ''}>标签数量：由低到高</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setSortBy('interactionCount_desc')}>
+                  <span className={sortBy === 'interactionCount_desc' ? 'font-bold' : ''}>联络次数：由高到低</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setSortBy('interactionCount_asc')}>
+                  <span className={sortBy === 'interactionCount_asc' ? 'font-bold' : ''}>联络次数：由低到高</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+        
+        {/* 标签筛选器 */}
+        {allTags && allTags.length > 0 && (
+          <div className="mb-4">
             
             {/* 标签列表区域 - 只在展开时显示 */}
             {isTagAreaExpanded && (
