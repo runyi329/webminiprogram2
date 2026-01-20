@@ -448,73 +448,98 @@ input[type="range"].slider::-moz-range-thumb {
   animation: shake 0.5s ease-in-out;
 }
 
-/* 老年版样式 - 大字体大间距 */
+/* 老年版样式 - 大字体大间距（专为手机用户优化） */
 .elder-mode {
   /* 整体放大字体 */
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.25rem; /* 20px */
 }
 
+/* 页面标题更大 */
 .elder-mode h1 {
-  font-size: 2rem !important; /* 32px */
+  font-size: 2.5rem !important; /* 40px */
+  font-weight: 700 !important;
 }
 
 .elder-mode h2 {
-  font-size: 1.75rem !important; /* 28px */
+  font-size: 2rem !important; /* 32px */
 }
 
-.elder-mode p, .elder-mode span, .elder-mode div {
-  font-size: 1.125rem !important; /* 18px */
-  line-height: 1.75 !important;
+/* 普通文本更大 */
+.elder-mode p {
+  font-size: 1.375rem !important; /* 22px */
+  line-height: 1.8 !important;
 }
 
+/* 按钮更大更易点击 */
 .elder-mode button {
-  font-size: 1.125rem !important; /* 18px */
-  padding: 0.75rem 1.5rem !important;
-  min-height: 3rem !important;
+  font-size: 1.25rem !important; /* 20px */
+  padding: 1rem 1.75rem !important;
+  min-height: 3.5rem !important; /* 56px */
+  border-radius: 0.75rem !important;
 }
 
+/* 输入框更大 */
 .elder-mode input {
-  font-size: 1.125rem !important; /* 18px */
-  padding: 0.75rem 1rem !important;
-  min-height: 3rem !important;
+  font-size: 1.25rem !important; /* 20px */
+  padding: 1rem 1.25rem !important;
+  min-height: 3.5rem !important; /* 56px */
 }
 
+/* 卡片内容更大 */
 .elder-mode .card {
-  padding: 1.5rem !important;
+  padding: 1.75rem !important;
 }
 
+/* 图标更大 */
 .elder-mode svg, .elder-mode .lucide {
-  width: 1.5rem !important; /* 24px */
-  height: 1.5rem !important; /* 24px */
+  width: 1.75rem !important; /* 28px */
+  height: 1.75rem !important; /* 28px */
 }
 
-/* 增加卡片间距 */
+/* 增加卡片间距（避免误触） */
 .elder-mode .grid {
-  gap: 1.5rem !important;
+  gap: 2rem !important;
 }
 
 /* 增加按钮间距 */
 .elder-mode .flex {
-  gap: 1rem !important;
+  gap: 1.25rem !important;
 }
 
-/* 卡片内容更大 */
+/* 卡片内容字体大小调整 */
 .elder-mode .text-xs {
-  font-size: 1rem !important; /* 16px */
-}
-
-.elder-mode .text-sm {
   font-size: 1.125rem !important; /* 18px */
 }
 
-.elder-mode .text-lg {
-  font-size: 1.5rem !important; /* 24px */
+.elder-mode .text-sm {
+  font-size: 1.25rem !important; /* 20px */
 }
 
-.elder-mode .text-xl {
+.elder-mode .text-lg {
   font-size: 1.75rem !important; /* 28px */
 }
 
-.elder-mode .text-2xl {
+.elder-mode .text-xl {
   font-size: 2rem !important; /* 32px */
+  font-weight: 700 !important;
+}
+
+.elder-mode .text-2xl {
+  font-size: 2.5rem !important; /* 40px */
+  font-weight: 700 !important;
+}
+
+.elder-mode .text-3xl {
+  font-size: 3rem !important; /* 48px */
+  font-weight: 700 !important;
+}
+
+/* 卡片标题和数值更醒目 */
+.elder-mode .card p {
+  font-size: 1.375rem !important; /* 22px */
+}
+
+.elder-mode .card .font-bold {
+  font-size: 2.25rem !important; /* 36px */
+  font-weight: 800 !important;
 }
