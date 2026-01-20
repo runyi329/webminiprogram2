@@ -797,7 +797,11 @@ export default function ContactsList() {
                   className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
                 >
                   <Layers3 className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  按排序筛选
+                  {!sortBy && '按排序筛选'}
+                  {sortBy === 'tagCount_desc' && '排序：标签数↓'}
+                  {sortBy === 'tagCount_asc' && '排序：标签数↑'}
+                  {sortBy === 'interactionCount_desc' && '排序：联络次数↓'}
+                  {sortBy === 'interactionCount_asc' && '排序：联络次数↑'}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
