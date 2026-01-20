@@ -978,7 +978,7 @@ export default function ContactsList() {
               size="sm"
               className="h-8 sm:h-10 text-xs sm:text-sm whitespace-nowrap"
             >
-              <span>批量选择</span>
+              <span>关注周期</span>
             </Button>
           ) : null}
           
