@@ -718,53 +718,58 @@ export default function ContactsList() {
           返回
         </Button>
         
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-2">
-          {filterType === 'thisWeek' && '本周新增人脉'}
-          {filterType === 'thisMonth' && '本月新增人脉'}
-          {filterType === 'thisYear' && '本年新增人脉'}
-          {filterType === 'needsAttention' && '需要关注的人脉'}
-          {filterType === 'monthlyActive' && '本月活跃人脉'}
-          {filterType === 'todayActive' && '今日活跃人脉'}
-          {filterType === 'weeklyActive' && '本周活跃人脉'}
-          {filterType === 'yearlyActive' && '今年活跃人脉'}
-          {filterType === 'blacklist' && '拉黑名单'}
-          {filterType === 'todayReminders' && '今日提醒'}
-          {filterType === 'weekReminders' && '本周提醒'}
-          {filterType === 'monthReminders' && '本月提醒'}
-          {viewMode === 'company' && '公司人脉'}
-          {selectedTagId && allTags && `标签: ${allTags.find(t => t.id === selectedTagId)?.name || ''}`}
-          {!filterType && !selectedTagId && !viewMode && '所有人脉'}
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-6">
-          共 {filteredContacts?.length || 0} 位人脉
-        </p>
-        
-        {/* 共享人脉筛选按钮 - 始终显示 */}
-        <div className="flex items-center gap-1 sm:gap-2 mb-4">
-          <Button
-            variant={shareFilter === 'all' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setShareFilter('all')}
-            className="h-7 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm"
-          >
-            全部
-          </Button>
-          <Button
-            variant={shareFilter === 'mine' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setShareFilter('mine')}
-            className="h-7 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm"
-          >
-            我的
-          </Button>
-          <Button
-            variant={shareFilter === 'shared' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setShareFilter('shared')}
-            className="h-7 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm"
-          >
-            共享
-          </Button>
+        {/* 标题行：左侧标题，右侧筛选按钮 */}
+        <div className="flex items-start justify-between gap-2 mb-3 sm:mb-6">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">
+              {filterType === 'thisWeek' && '本周新增人脉'}
+              {filterType === 'thisMonth' && '本月新增人脉'}
+              {filterType === 'thisYear' && '本年新增人脉'}
+              {filterType === 'needsAttention' && '需要关注的人脉'}
+              {filterType === 'monthlyActive' && '本月活跃人脉'}
+              {filterType === 'todayActive' && '今日活跃人脉'}
+              {filterType === 'weeklyActive' && '本周活跃人脉'}
+              {filterType === 'yearlyActive' && '今年活跃人脉'}
+              {filterType === 'blacklist' && '拉黑名单'}
+              {filterType === 'todayReminders' && '今日提醒'}
+              {filterType === 'weekReminders' && '本周提醒'}
+              {filterType === 'monthReminders' && '本月提醒'}
+              {viewMode === 'company' && '公司人脉'}
+              {selectedTagId && allTags && `标签: ${allTags.find(t => t.id === selectedTagId)?.name || ''}`}
+              {!filterType && !selectedTagId && !viewMode && '所有人脉'}
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              共 {filteredContacts?.length || 0} 位人脉
+            </p>
+          </div>
+          
+          {/* 共享人脉筛选按钮 */}
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <Button
+              variant={shareFilter === 'all' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setShareFilter('all')}
+              className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+            >
+              全部
+            </Button>
+            <Button
+              variant={shareFilter === 'mine' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setShareFilter('mine')}
+              className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+            >
+              我的
+            </Button>
+            <Button
+              variant={shareFilter === 'shared' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setShareFilter('shared')}
+              className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+            >
+              共享
+            </Button>
+          </div>
         </div>
         
         {/* 标签筛选器 */}
