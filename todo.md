@@ -231,3 +231,9 @@
   - [x] 用户选择新的排序方式时更新localStorage（useEffect监听sortBy变化）
   - [x] 测试刷新页面后排序方式是否保持（已验证保持"排序：联络次数↓"）
   - [x] 测试重新访问页面后排序方式是否保持（已验证正常工作）
+
+- [x] 移除放大镜（大字版）功能（用户反馈效果很差）
+  - [x] 移除ContactsManagement组件中的大字版按钮（移除ZoomIn图标导入）
+  - [x] 移除大字版相关状态管理（isElderMode, toggleElderMode, localStorage）
+  - [x] 移除index.css中的.elder-mode样式（包括所有字体、按钮、间距调整）
+  - [x] 测试移除后页面恢复正常（已验证大字版按钮已移除）
