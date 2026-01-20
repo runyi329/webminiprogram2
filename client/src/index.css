@@ -447,3 +447,74 @@ input[type="range"].slider::-moz-range-thumb {
 .animate-shake {
   animation: shake 0.5s ease-in-out;
 }
+
+/* 老年版样式 - 大字体大间距 */
+.elder-mode {
+  /* 整体放大字体 */
+  font-size: 1.125rem; /* 18px */
+}
+
+.elder-mode h1 {
+  font-size: 2rem !important; /* 32px */
+}
+
+.elder-mode h2 {
+  font-size: 1.75rem !important; /* 28px */
+}
+
+.elder-mode p, .elder-mode span, .elder-mode div {
+  font-size: 1.125rem !important; /* 18px */
+  line-height: 1.75 !important;
+}
+
+.elder-mode button {
+  font-size: 1.125rem !important; /* 18px */
+  padding: 0.75rem 1.5rem !important;
+  min-height: 3rem !important;
+}
+
+.elder-mode input {
+  font-size: 1.125rem !important; /* 18px */
+  padding: 0.75rem 1rem !important;
+  min-height: 3rem !important;
+}
+
+.elder-mode .card {
+  padding: 1.5rem !important;
+}
+
+.elder-mode svg, .elder-mode .lucide {
+  width: 1.5rem !important; /* 24px */
+  height: 1.5rem !important; /* 24px */
+}
+
+/* 增加卡片间距 */
+.elder-mode .grid {
+  gap: 1.5rem !important;
+}
+
+/* 增加按钮间距 */
+.elder-mode .flex {
+  gap: 1rem !important;
+}
+
+/* 卡片内容更大 */
+.elder-mode .text-xs {
+  font-size: 1rem !important; /* 16px */
+}
+
+.elder-mode .text-sm {
+  font-size: 1.125rem !important; /* 18px */
+}
+
+.elder-mode .text-lg {
+  font-size: 1.5rem !important; /* 24px */
+}
+
+.elder-mode .text-xl {
+  font-size: 1.75rem !important; /* 28px */
+}
+
+.elder-mode .text-2xl {
+  font-size: 2rem !important; /* 32px */
+}

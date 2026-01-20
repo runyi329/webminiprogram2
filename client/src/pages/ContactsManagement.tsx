@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Search, Plus, Tag, MapPin, Share2, BarChart3, User, LogOut, UserPlus } from "lucide-react";
+import { Search, Plus, Tag, MapPin, Share2, BarChart3, User, LogOut, UserPlus, ZoomIn } from "lucide-react";
 import { ReferrerPodium } from "@/components/ReferrerPodium";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -689,6 +689,16 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
   const [showDropdown, setShowDropdown] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const [isElderMode, setIsElderMode] = useState(() => {
+    const saved = localStorage.getItem('elderMode');
+    return saved === 'true';
+  });
+
+  const toggleElderMode = () => {
+    const newMode = !isElderMode;
+    setIsElderMode(newMode);
+    localStorage.setItem('elderMode', String(newMode));
+  };
   
   // 邀请码验证相关state
   const [showInviteDialog, setShowInviteDialog] = useState(false);
@@ -954,7 +964,7 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
   };
 
   return (
-    <div className="container py-4 sm:py-8 px-2 sm:px-4">
+    <div className={`container py-4 sm:py-8 px-2 sm:px-4 ${isElderMode ? 'elder-mode' : ''}`}>
       {/* 页面标题 - 手机端更紧凑 */}
       <div className="mb-4 sm:mb-8">
         <div className="flex items-start justify-between gap-4 mb-3 sm:mb-6">
@@ -1125,6 +1135,15 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
           >
             <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-2" />
             <span className="hidden sm:inline">数据</span>
+          </Button>
+          <Button 
+            onClick={toggleElderMode}
+            size="sm" 
+            variant={isElderMode ? "default" : "outline"}
+            className="h-8 sm:h-10 px-2 sm:px-4"
+          >
+            <ZoomIn className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-2" />
+            <span className="hidden sm:inline">大字版</span>
           </Button>
           <Button onClick={handleAddContact} size="sm" className="h-8 sm:h-10 px-2 sm:px-4">
             <Plus className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-2" />
