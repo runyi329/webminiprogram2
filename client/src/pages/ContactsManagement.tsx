@@ -941,22 +941,15 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
               {authLoading ? (
                 <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
               ) : isAuthenticated ? (
-                <div className="flex items-center gap-2">
-                  <Link href="/social/profile">
-                    <Button variant="ghost" size="sm" className="gap-1">
-                      <User className="w-4 h-4" />
-                      <span className="hidden sm:inline">个人中心</span>
-                    </Button>
-                  </Link>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    onClick={() => logout()}
-                    className="text-muted-foreground"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </Button>
-                </div>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  onClick={() => logout()}
+                  className="text-muted-foreground"
+                  title="退出登录"
+                >
+                  <LogOut className="w-5 h-5" />
+                </Button>
               ) : (
                 <div className="flex items-center gap-2">
                   <Link href="/social/login?redirect=/social">
