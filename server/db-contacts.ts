@@ -2124,3 +2124,34 @@ export async function getContactGrowthTrend(
 
   return results;
 }
+
+
+/**
+ * 获取用户累计使用天数（从第一次添加人脉到今天）
+ * @param parentUserId 用户ID
+ * @returns 累计使用天数
+ */
+export async function getUserUsageDays(parentUserId: number): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+
+  // 查询用户第一次添加人脉的日期
+  const firstContact = await db
+    .select({ createdAt: contacts.createdAt })
+    .from(contacts)
+    .where(eq(contacts.parentUserId, parentUserId))
+    .orderBy(contacts.createdAt)
+    .limit(1);
+
+  if (firstContact.length === 0) {
+    return 0; // 用户还没有添加任何人脉
+  }
+
+  // 计算从第一次添加人脉到今天的天数
+  const firstDate = new Date(firstContact[0].createdAt);
+  const today = new Date();
+  const diffTime = Math.abs(today.getTime() - firstDate.getTime());
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  return diffDays;
+}

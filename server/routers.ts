@@ -3083,6 +3083,13 @@ export const appRouter = router({
 
   // 人脉管理
   contacts: router({
+  // 获取用户累计使用天数
+  usageDays: protectedProcedure
+    .query(async ({ ctx }) => {
+      const days = await dbContacts.getUserUsageDays(ctx.user.id);
+      return days;
+    }),
+
   // 获取人脉关系健康度汇总统计
   overviewStats: protectedProcedure
     .query(async ({ ctx }) => {

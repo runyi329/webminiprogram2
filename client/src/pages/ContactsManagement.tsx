@@ -355,6 +355,20 @@ function TotalTagCard({ count, onClick, dragListeners }: { count: number; onClic
   );
 }
 
+// 功能19卡片 - 累计使用
+function UsageDaysCard({ days, dragListeners }: { days: number; dragListeners?: any }) {
+  return (
+    <Card className="hover:shadow-lg transition-shadow relative h-full bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950/30 dark:to-yellow-950/30 border-amber-200 dark:border-amber-800 flex flex-col justify-center">
+      <CardContent {...dragListeners} className="flex flex-col items-center justify-center gap-1 py-2 px-2 md:cursor-grab md:active:cursor-grabbing">
+        <p className="text-xs sm:text-sm text-amber-600 dark:text-amber-400">累计使用</p>
+        <p className="text-lg sm:text-xl font-bold whitespace-nowrap text-amber-700 dark:text-amber-300">
+          {days}<span className="text-xs sm:text-sm font-normal">天</span>
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
 interface StatsData {
   totalContacts: number;
   newThisWeek: number;
@@ -374,6 +388,7 @@ interface StatsData {
   companyCount: number;
   totalInteractionCount: number;
   totalTagCount: number;
+  usageDays: number;
 }
 
 function SortableFeatureCard({ feature, stats }: { feature: Feature; stats: StatsData }) {
@@ -627,6 +642,18 @@ function SortableFeatureCard({ feature, stats }: { feature: Feature; stats: Stat
     );
   }
 
+  // 功能19显示累计使用天数
+  if (feature.id === 19) {
+    return (
+      <div ref={setNodeRef} style={style} {...attributes} className="aspect-square touch-none">
+        <UsageDaysCard 
+          days={stats.usageDays} 
+          dragListeners={listeners}
+        />
+      </div>
+    );
+  }
+
   return (
     <div ref={setNodeRef} style={style} {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing aspect-square">
       {/* 手机端使用更紧凑的卡片样式 */}
@@ -690,6 +717,9 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
   
   // 获取累计标签数量
   const { data: totalTagCount } = trpc.contacts.totalTagCount.useQuery();
+  
+  // 获取累计使用天数
+  const { data: usageDays } = trpc.contacts.usageDays.useQuery();
   
   // 获取当前用户信息（优先使用传入的authState）
   const localAuth = useAuth();
@@ -832,9 +862,9 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
     }
   }, [featureOrderData]);
 
-  // 生成18个默认功能容器（fallback）
+  // 生成19个默认功能容器（fallback）
   function generateDefaultFeatures(): Feature[] {
-    return Array.from({ length: 18 }, (_, i) => ({
+    return Array.from({ length: 19 }, (_, i) => ({
       id: i + 1,
       title: `功能${i + 1}`,
     }));
@@ -1136,6 +1166,7 @@ export default function ContactsManagement({ authState }: ContactsManagementProp
                   companyCount: stats?.companyCount || 0,
                   totalInteractionCount: totalInteractionCount || 0,
                   totalTagCount: totalTagCount || 0,
+                  usageDays: usageDays || 0,
                 }} 
               />
             ))}
