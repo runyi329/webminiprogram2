@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { ArrowLeft, User, Lock, Eye, EyeOff, Sparkles } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -11,6 +11,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Login() {
   const [, setLocation] = useLocation();
+  const searchParams = new URLSearchParams(useSearch());
+  const redirect = searchParams.get('redirect') || '/';
   const [showPassword, setShowPassword] = useState(false);
   
   // 登录表单
@@ -33,7 +35,7 @@ export default function Login() {
       // 给浏览器200ms时间处理cookie，特别是安卓浏览器
       // 使用href而不是replace，确俜ookie被正确携带
       setTimeout(() => {
-        window.location.href = "/";
+        window.location.href = redirect;
       }, 200);
     },
     onError: (error) => {
@@ -49,7 +51,7 @@ export default function Login() {
       // 给浏览器200ms时间处理cookie，特别是安卓浏览器
       // 使用href而不是replace，确俜ookie被正确携带
       setTimeout(() => {
-        window.location.href = "/";
+        window.location.href = redirect;
       }, 200);
     },
     onError: (error) => {
