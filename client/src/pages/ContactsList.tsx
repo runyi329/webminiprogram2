@@ -706,20 +706,9 @@ export default function ContactsList() {
 
   return (
       <div className="container py-4 sm:py-8 px-2 sm:px-4">
-      {/* 返回按钮和标题 */}
+      {/* 标题行：左侧标题，右侧筛选按钮+返回按钮 */}
       <div className="mb-4 sm:mb-6">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setLocation("/parent/contacts")}
-          className="mb-3 -ml-2"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          返回
-        </Button>
-        
-        {/* 标题行：左侧标题，右侧筛选按钮 */}
-        <div className="flex items-start justify-between gap-2 mb-3 sm:mb-6">
+        <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">
               {filterType === 'thisWeek' && '本周新增人脉'}
@@ -743,7 +732,7 @@ export default function ContactsList() {
             </p>
           </div>
           
-          {/* 共享人脉筛选按钮 */}
+          {/* 右侧按钮组：筛选按钮 + 返回按钮 */}
           <div className="flex items-center gap-1 flex-shrink-0">
             <Button
               variant={shareFilter === 'all' ? 'default' : 'outline'}
@@ -768,6 +757,15 @@ export default function ContactsList() {
               className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
             >
               共享
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLocation("/parent/contacts")}
+              className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm"
+            >
+              <ArrowLeft className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+              返回
             </Button>
           </div>
         </div>
